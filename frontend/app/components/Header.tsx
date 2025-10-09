@@ -54,7 +54,7 @@ export default function Header() {
     <header style={{ padding: '20px', borderBottom: '1px solid #ccc', marginBottom: '20px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h1 style={{ margin: 0 }}>Rails + Next.js App</h1>
-        <Suspense fallback={<nav style={{ padding: '10px 20px' }}>...</nav>}>
+        <Suspense fallback={<nav style={{ padding: '10px 20px', height: "38px" }}>...</nav>}>
           <AuthNav />
         </Suspense>
       </div>
