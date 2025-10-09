@@ -1,0 +1,23 @@
+# Rails
+backend/log/*
+backend/tmp/*
+backend/storage/*
+backend/db/*.sqlite3
+backend/db/*.sqlite3-*
+backend/.byebug_history
+backend/config/master.key
+backend/config/credentials/*.key
+
+# Docker
+backend/.dockerignore
+
+# OS
+.DS_Store
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.iml

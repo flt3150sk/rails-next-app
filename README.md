@@ -1,24 +1,43 @@
-# Rails + Next.js (PPR) プロジェクト タスクリスト
+# Rails + Next.js (PPR) プロジェクト
 
-## 仕様概要
+## Rails API セットアップ
 
-### バックエンド (Rails API)
-- ポート: localhost:3000
-- APIモード
-- 認証機能はRailsで持ち、Cookieで Next.jsに引き渡す
+### 1. Dockerイメージのビルド
+```bash
+cd backend
+docker-compose build
+```
 
-#### エンドポイント
-- `POST /login` - ログイン
-- `DELETE /logout` - ログアウト
-- `GET /companies` - 企業一覧
-- `GET /companies/:id/follow` - 企業フォロー（認証必須）
+### 2. データベースの作成
+```bash
+docker-compose run --rm web rails db:create
+docker-compose run --rm web rails db:migrate
+docker-compose run --rm web rails db:seed
+```
 
-#### データ
-- User: 2件のシードデータ
-- Company: 30件のシードデータ
+## Rails API 起動
 
-### フロントエンド (Next.js)
-- ポート: localhost:3001
-- App Router + PPR (experimental)
-- Server Componentのみ使用（use clientは使わない）
-- トップページ: 認証してもしなくてもアクセス可能
+```bash
+cd backend
+docker-compose up
+```
+
+Rails APIが `http://localhost:3000` で起動します。
+
+### 停止
+```bash
+docker-compose down
+```
+
+## 開発コマンド
+
+```bash
+# Rails コンソール
+docker-compose run --rm web rails console
+
+# マイグレーション実行
+docker-compose run --rm web rails db:migrate
+
+# bundle install
+docker-compose run --rm web bundle install
+```
