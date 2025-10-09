@@ -41,3 +41,20 @@ docker-compose run --rm web rails db:migrate
 # bundle install
 docker-compose run --rm web bundle install
 ```
+
+## Next.js セットアップ
+
+### 開発
+
+```bash
+npm i
+npm run dev
+```
+
+### 本番同等の確認
+
+```bash
+npm i
+npm run build
+npm run start
+```
