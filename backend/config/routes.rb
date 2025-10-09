@@ -9,6 +9,11 @@ Rails.application.routes.draw do
   post '/login', to: 'sessions#create'
   delete '/logout', to: 'sessions#destroy'
 
+  # 企業
+  get '/companies', to: 'companies#index'
+  get '/companies/:id/follow', to: 'companies_follow#show'
+  post '/companies/:id/follow', to: 'companies_follow#create'
+
   # Defines the root path route ("/")
   # root "posts#index"
 end
